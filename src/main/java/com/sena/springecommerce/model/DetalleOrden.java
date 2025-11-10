@@ -10,22 +10,22 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "detalles")
 public class DetalleOrden {
-	 @Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY) // anotacion JPA
-		private Integer id;
-	 private String nombre;
-	 private Double cantidad;
-	 private Double precio;
-	 private Double total;
-	 
-	 @ManyToOne
-	 private Orden orden;
-	 
-	 @ManyToOne
-	 private Producto producto;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY) // anotacion JPA
+	private Integer id;
+	private String nombre;
+	private Double cantidad;
+	private Double precio;
+	private Double total;
+
+	@ManyToOne
+	private Orden orden;
+
+	@ManyToOne
+	private Producto producto;
 
 	public DetalleOrden() {
-	
+
 	}
 
 	public DetalleOrden(Integer id, String nombre, Double cantidad, Double precio, Double total) {
@@ -98,8 +98,5 @@ public class DetalleOrden {
 		return "DetalleOrden [id=" + id + ", nombre=" + nombre + ", cantidad=" + cantidad + ", precio=" + precio
 				+ ", total=" + total + "]";
 	}
-	
-	 
-	 
 
 }

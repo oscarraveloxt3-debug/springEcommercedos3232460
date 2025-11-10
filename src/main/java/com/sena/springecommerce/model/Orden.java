@@ -8,27 +8,27 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "ordenes")
 public class Orden {
-	  @Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY) // anotacion JPA
-		private Integer id;
-	  private String numero;
-	  private Date fechacreacion;
-	  private Double total;
-	  
-	  @ManyToOne
-	  private Usuario usuario;
-	  
-	  @OneToOne(mappedBy = "orden")
-	  private List<DetalleOrden> detalle;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY) // anotacion JPA
+	private Integer id;
+	private String numero;
+	private Date fechacreacion;
+	private Double total;
 
-	  public Orden() {
-		
+	@ManyToOne
+	private Usuario usuario;
+
+	@OneToMany(mappedBy = "orden")
+	private List<DetalleOrden> detalle;
+
+	public Orden() {
+
 	}
 
 	public Orden(Integer id, String numero, Date fechacreacion, Double total) {
@@ -91,8 +91,5 @@ public class Orden {
 	public void setDetalle(List<DetalleOrden> detalle) {
 		this.detalle = detalle;
 	}
-	
-	  
-	  
-	  
+
 }
